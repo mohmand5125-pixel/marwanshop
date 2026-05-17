@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MARWAN — Trending viral products, smart gadgets, and lifestyle accessories. Shop exclusive TikTok products before they sell out.">
+<meta property="og:title" content="MARWAN — Trending Products Everyone Wants">
+<meta property="og:description" content="Shop viral TikTok products, smart gadgets, and premium lifestyle accessories.">
+<title>MARWAN — Trending Products Everyone Wants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   MARWAN — PREMIUM DTC ECOMMERCE
+   Design System & Variables
+═══════════════════════════════════════════════ */
+:root {
+  --bg:          #080808;
+  --bg-2:        #101010;
+  --bg-3:        #181818;
+  --bg-4:        #222222;
+  --surface:     #1c1c1c;
+  --border:      rgba(255,255,255,0.08);
+  --border-gold: rgba(201,169,110,0.3);
+
+  --text:        #f5f5f5;
+  --text-2:      #aaaaaa;
+  --text-3:      #666666;
+
+  --gold:        #c9a96e;
+  --gold-light:  #e2c896;
+  --gold-dark:   #9a7a45;
+  --blue:        #4f8ef7;
+  --blue-bright: #7cb4ff;
+  --white:       #ffffff;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-ui:      'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-sharp:  cubic-bezier(0.16, 1, 0.3, 1);
+
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 32px;
+
+  --shadow-gold: 0 0 40px rgba(201,169,110,0.15);
+  --shadow-blue: 0 0 40px rgba(79,142,247,0.2);
+  --shadow-card: 0 8px 40px rgba(0,0,0,0.6);
+  --shadow-hover:0 20px 60px rgba(0,0,0,0.8);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+/* ═══════════════════════════════════════════════
+   ANNOUNCEMENT BAR
+═══════════════════════════════════════════════ */
+.announcement-bar {
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+  color: var(--bg);
+  text-align: center;
+  padding: 10px 20px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1000;
+}
+@keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
+.announcement-bar span { margin: 0 24px; }
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s var(--ease-smooth);
+}
+.nav.scrolled {
+  background: rgba(8,8,8,0.98);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 24px;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.18em;
+  color: var(--white);
+  text-decoration: none;
+  flex-shrink: 0;
+  position: relative;
+}
+.nav-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease-smooth);
+}
+.nav-logo:hover::after { width: 100%; }
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  transition: all 0.2s var(--ease-smooth);
+  position: relative;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.nav-links a.hot { color: var(--gold); }
+.nav-links a.hot::after {
+  content: 'HOT';
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 4px;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.nav-search {
+  display: flex;
+  align-items: center;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 16px;
+  gap: 8px;
+  width: 220px;
+  transition: all 0.3s var(--ease-smooth);
+}
+.nav-search:focus-within {
+  border-color: var(--gold);
+  background: var(--bg-4);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.1);
+  width: 260px;
+}
+.nav-search svg { color: var(--text-3); flex-shrink: 0; }
+.nav-search input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  width: 100%;
+}
+.nav-search input::placeholder { color: var(--text-3); }
+
+.nav-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  color: var(--text-2);
+  transition: all 0.2s var(--ease-smooth);
+  position: relative;
+  text-decoration: none;
+}
+.nav-icon-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.2); background: var(--bg-3); }
+.nav-icon-btn .badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 9px;
+  font-weight: 800;
+  font-family: var(--font-ui);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-cart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 10px 18px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-smooth);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-cart:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: none;
+}
+.hamburger span {
+  width: 20px;
+  height: 1.5px;
+  background: var(--text);
+  border-radius: 2px;
+  display: block;
+  transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════ */
+.hero {
+  min-height: 92vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 70% 60% at 70% 50%, rgba(79,142,247,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 20% 80%, rgba(201,169,110,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,169,110,0.06) 0%, transparent 50%),
+    var(--bg);
+}
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 24px 80px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+.hero-text { z-index: 2; }
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,169,110,0.1);
+  border: 1px solid var(--border-gold);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  animation: fadeSlideUp 0.8s var(--ease-sharp) both;
+}
+.hero-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(68px, 8vw, 110px);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.9s 0.1s var(--ease-sharp) both;
+}
+.hero-h1 .gold-text {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-h1 .outline-text {
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.3);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--text-2);
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 40px;
+  animation: fadeSlideUp 1s 0.2s var(--ease-sharp) both;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation: fadeSlideUp 1s 0.3s var(--ease-sharp) both;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  border-radius: var(--r-md);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-bounce);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,169,110,0.4); }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 15px 28px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s var(--ease-smooth);
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 52px;
+  animation: fadeSlideUp 1s 0.4s var(--ease-sharp) both;
+}
+.hero-stat-val {
+  font-family: var(--font-display);
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1;
+}
+.hero-stat-val span { color: var(--gold); }
+.hero-stat-label {
+  font-size: 12px;
+  color: var(--text-3);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Hero visual side */
+.hero-visual {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+  animation: fadeSlideUp 1.1s 0.15s var(--ease-sharp) both;
+}
+.hero-card {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+}
+.hero-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: var(--shadow-hover); }
+.hero-card.tall { grid-row: span 2; }
+.hero-card-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-smooth);
+}
+.hero-card.tall .hero-card-img { aspect-ratio: unset; height: 100%; }
+.hero-card:hover .hero-card-img { transform: scale(1.05); }
+.hero-card-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%);
+  padding: 28px 16px 16px;
+}
+.hero-card-name {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.hero-card-price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.hero-card-price .old {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-3);
+  text-decoration: line-through;
+  font-weight: 400;
+  margin-left: 6px;
+}
+.badge-viral {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255,59,48,0.9);
+  color: white;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+.badge-sale {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  text-transform: uppercase;
+}
+.badge-new {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(79,142,247,0.9);
+  color: white;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  text-transform: uppercase;
+}
+
+/* Placeholder images using CSS */
+.placeholder-img {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.ph-gadget { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+.ph-beauty { background: linear-gradient(135deg, #2d1b2e, #491f4e, #6b2d6b); }
+.ph-home   { background: linear-gradient(135deg, #1a2a1a, #1e3a1e, #243024); }
+.ph-pet    { background: linear-gradient(135deg, #2a1a0e, #3d2010, #4e2a12); }
+.ph-life   { background: linear-gradient(135deg, #0a1628, #0f2540, #142e55); }
+.ph-phone  { background: linear-gradient(135deg, #1c1c1c, #2a2a2a, #333333); }
+.ph-watch  { background: linear-gradient(135deg, #1a1520, #261d30, #332540); }
+.ph-lamp   { background: linear-gradient(135deg, #241a08, #3a2a0f, #503b18); }
+.ph-skincare { background: linear-gradient(135deg, #1e1520, #2e1e30, #3e2840); }
+
+.hero-img-placeholder {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  position: relative;
+}
+.hero-img-placeholder.tall { aspect-ratio: unset; min-height: 340px; }
+
+/* ═══════════════════════════════════════════════
+   TRUST STRIP
+═══════════════════════════════════════════════ */
+.trust-strip {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-2);
+  padding: 20px 0;
+  overflow: hidden;
+}
+.trust-inner {
+  display: flex;
+  gap: 0;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 48px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.trust-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(201,169,110,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.trust-text {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  letter-spacing: 0.04em;
+}
+.trust-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--border);
+  padding: 0;
+  margin: 0 4px;
+  align-self: center;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION COMMON
+═══════════════════════════════════════════════ */
+.section { padding: 100px 0; }
+.section-sm { padding: 60px 0; }
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 52px;
+  gap: 20px;
+}
+.section-title-group {}
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.eyebrow-line {
+  width: 32px;
+  height: 1.5px;
+  background: var(--gold);
+}
+.eyebrow-text {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.section-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5vw, 72px);
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+  color: var(--white);
+}
+.section-h2 .dim { color: var(--text-3); }
+.section-h2 .accent { color: var(--gold); }
+.view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  transition: all 0.3s var(--ease-smooth);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.view-all-btn:hover { color: var(--white); border-color: var(--gold); background: rgba(201,169,110,0.08); }
+.view-all-btn svg { transition: transform 0.3s; }
+.view-all-btn:hover svg { transform: translateX(4px); }
+
+/* ═══════════════════════════════════════════════
+   CATEGORY PILLS
+═══════════════════════════════════════════════ */
+.categories-section { padding: 60px 0 0; }
+.cat-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.cat-scroll::-webkit-scrollbar { display: none; }
+.cat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.cat-pill-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--r-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  border: 2px solid transparent;
+  transition: all 0.3s var(--ease-bounce);
+  background: var(--bg-3);
+}
+.cat-pill:hover .cat-pill-icon { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 8px 24px rgba(201,169,110,0.2); }
+.cat-pill.active .cat-pill-icon { border-color: var(--gold); background: rgba(201,169,110,0.1); }
+.cat-pill-name {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  transition: color 0.3s;
+}
+.cat-pill:hover .cat-pill-name, .cat-pill.active .cat-pill-name { color: var(--gold); }
+
+/* ═══════════════════════════════════════════════
+   PRODUCT GRID
+═══════════════════════════════════════════════ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.product-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.product-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+
+.product-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-smooth);
+  group: true;
+}
+.product-card:hover {
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+.product-card-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--bg-3);
+}
+.product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-smooth);
+}
+.product-card:hover .product-card-img { transform: scale(1.08); }
+
+.product-card-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: all 0.3s var(--ease-smooth);
+}
+.product-card:hover .product-card-actions { opacity: 1; transform: translateX(0); }
+.card-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 14px;
+  transition: all 0.2s var(--ease-bounce);
+}
+.card-action-btn:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); transform: scale(1.15); }
+
+.product-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(8px);
+  transform: translateY(100%);
+  transition: transform 0.3s var(--ease-sharp);
+}
+.product-card:hover .product-card-overlay { transform: translateY(0); }
+.add-to-cart-btn {
+  width: 100%;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 12px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-bounce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.add-to-cart-btn:hover { background: var(--gold-light); transform: scale(1.02); }
+
+.product-card-info {
+  padding: 16px;
+}
+.product-card-brand {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 6px;
+}
+.product-card-name {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.product-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.stars { color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+.rating-count {
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: var(--font-body);
+}
+.product-card-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.price-current {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+.price-old {
+  font-size: 13px;
+  color: var(--text-3);
+  text-decoration: line-through;
+  font-family: var(--font-body);
+}
+.price-save {
+  background: rgba(79,142,247,0.15);
+  color: var(--blue-bright);
+  font-size: 10px;
+  font-weight: 800;
+  font-family: var(--font-ui);
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  margin-left: 4px;
+}
+.urgency-bar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.urgency-text {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-2);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.urgency-text .fire { color: #ff6b35; }
+.urgency-progress {
+  height: 3px;
+  background: var(--bg-4);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.urgency-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  animation: fillGrow 1.5s var(--ease-sharp) forwards;
+  width: 0;
+}
+@keyframes fillGrow { to { width: var(--pct, 70%); } }
+
+/* ═══════════════════════════════════════════════
+   TIKTOK VIRAL SECTION
+═══════════════════════════════════════════════ */
+.tiktok-section {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 100px 0;
+}
+.tiktok-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: center;
+}
+.tiktok-text {}
+.tiktok-videos {
+  display: flex;
+  gap: 16px;
+  overflow: hidden;
+}
+.tiktok-video-card {
+  flex-shrink: 0;
+  width: 200px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+}
+.tiktok-video-card:hover { transform: scale(1.03); border-color: rgba(255,255,255,0.2); }
+.tiktok-video-thumb {
+  aspect-ratio: 9/16;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  position: relative;
+}
+.tiktok-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s var(--ease-bounce);
+}
+.tiktok-video-card:hover .tiktok-play { background: var(--gold); border-color: var(--gold); transform: translate(-50%,-50%) scale(1.15); }
+.tiktok-video-info {
+  padding: 12px;
+  background: var(--bg-3);
+}
+.tiktok-views {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tiktok-product-name {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.3;
+  font-weight: 500;
+}
+.tiktok-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tiktok-features {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tiktok-feature {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.tiktok-feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: rgba(201,169,110,0.1);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.tiktok-feature-title {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.tiktok-feature-desc {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════
+   REVIEWS SECTION
+═══════════════════════════════════════════════ */
+.reviews-section {
+  padding: 100px 0;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.review-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 28px;
+  transition: all 0.3s var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+.review-card::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  font-family: var(--font-display);
+  font-size: 120px;
+  color: rgba(201,169,110,0.06);
+  line-height: 1;
+}
+.review-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-4px); box-shadow: var(--shadow-card); }
+.review-stars { margin-bottom: 14px; }
+.review-text {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+}
+.review-name {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+.review-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.rating-summary {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 48px;
+  margin-bottom: 52px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.rating-big {
+  text-align: center;
+  flex-shrink: 0;
+}
+.rating-number {
+  font-family: var(--font-display);
+  font-size: 80px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--white);
+}
+.rating-stars-big { font-size: 24px; letter-spacing: 3px; color: var(--gold); margin: 8px 0; }
+.rating-total {
+  font-size: 13px;
+  color: var(--text-3);
+  font-family: var(--font-body);
+}
+.rating-bars { flex: 1; }
+.rating-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.rating-bar-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  width: 40px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.rating-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-4);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.rating-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  border-radius: 3px;
+}
+.rating-bar-pct {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  width: 32px;
+}
+
+/* ═══════════════════════════════════════════════
+   BANNER SECTION
+═══════════════════════════════════════════════ */
+.promo-banners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.promo-banner {
+  border-radius: var(--r-xl);
+  padding: 52px 48px;
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+}
+.promo-banner:hover { transform: scale(1.01); box-shadow: var(--shadow-hover); }
+.promo-banner.dark-blue {
+  background: linear-gradient(135deg, #0d1b40, #162d6b, #0d1b40);
+}
+.promo-banner.dark-gold {
+  background: linear-gradient(135deg, #1c1206, #3a2510, #231810);
+}
+.promo-banner-emoji {
+  position: absolute;
+  top: 32px;
+  right: 40px;
+  font-size: 80px;
+  opacity: 0.7;
+  transition: transform 0.4s var(--ease-bounce);
+}
+.promo-banner:hover .promo-banner-emoji { transform: scale(1.15) rotate(5deg); }
+.promo-banner-tag {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.promo-banner-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.promo-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.promo-banner:hover .promo-banner-link { color: var(--gold); }
+
+/* ═══════════════════════════════════════════════
+   NEWSLETTER
+═══════════════════════════════════════════════ */
+.newsletter-section {
+  background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+.newsletter-section::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(201,169,110,0.08), transparent 70%);
+  pointer-events: none;
+}
+.newsletter-inner {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.newsletter-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5vw, 64px);
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 0.95;
+  margin-bottom: 16px;
+}
+.newsletter-sub {
+  font-size: 16px;
+  color: var(--text-2);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+.newsletter-input {
+  flex: 1;
+  background: var(--bg-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 20px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s;
+}
+.newsletter-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,169,110,0.1); }
+.newsletter-input::placeholder { color: var(--text-3); }
+.newsletter-perks {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 12px;
+  color: var(--text-3);
+  font-family: var(--font-ui);
+}
+.newsletter-perk { display: flex; align-items: center; gap: 6px; }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+.footer {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  padding-top: 80px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--border);
+}
+.footer-brand {}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 0.2em;
+  color: var(--white);
+  margin-bottom: 16px;
+  display: block;
+  text-decoration: none;
+}
+.footer-logo span { color: var(--gold); }
+.footer-tagline {
+  font-size: 14px;
+  color: var(--text-3);
+  line-height: 1.7;
+  max-width: 280px;
+  margin-bottom: 28px;
+}
+.footer-socials {
+  display: flex;
+  gap: 10px;
+}
+.social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm);
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-bounce);
+  text-decoration: none;
+  color: var(--text-2);
+}
+.social-btn:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
+
+.footer-col-title {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  font-size: 14px;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-links a:hover { color: var(--gold); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  gap: 20px;
+}
+.footer-copy {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.footer-payments {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.payment-badge {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-2);
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════
+   STICKY ADD TO CART (product page demo)
+═══════════════════════════════════════════════ */
+.sticky-cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(8,8,8,0.95);
+  backdrop-filter: blur(24px);
+  border-top: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 998;
+  transform: translateY(100%);
+  transition: transform 0.4s var(--ease-sharp);
+}
+.sticky-cart-bar.visible { transform: translateY(0); }
+.sticky-cart-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sticky-cart-name {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+.sticky-cart-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.sticky-cart-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-3);
+  border: none;
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qty-btn:hover { background: var(--bg-4); }
+.qty-val {
+  width: 40px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--bg-3);
+  border: none;
+  outline: none;
+}
+
+/* ═══════════════════════════════════════════════
+   COUNTDOWN TIMER
+═══════════════════════════════════════════════ */
+.countdown-banner {
+  background: linear-gradient(135deg, #0a0a0a, #111827);
+  border: 1px solid rgba(79,142,247,0.2);
+  border-radius: var(--r-xl);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 100px;
+  position: relative;
+  overflow: hidden;
+}
+.countdown-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(79,142,247,0.08) 0%, transparent 60%);
+}
+.countdown-text {}
+.countdown-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-bright);
+  margin-bottom: 10px;
+}
+.countdown-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1;
+}
+.countdown-sub {
+  font-size: 14px;
+  color: var(--text-3);
+  margin-top: 8px;
+}
+.countdown-timer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.countdown-unit {
+  text-align: center;
+}
+.countdown-num {
+  font-family: var(--font-display);
+  font-size: 52px;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1;
+  display: block;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 8px 20px;
+  min-width: 80px;
+}
+.countdown-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-top: 6px;
+}
+.countdown-sep {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--text-3);
+  padding-bottom: 24px;
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-sharp), transform 0.7s var(--ease-sharp);
+}
+.fade-up.in-view { opacity: 1; transform: translateY(0); }
+.fade-up:nth-child(1) { transition-delay: 0.05s; }
+.fade-up:nth-child(2) { transition-delay: 0.12s; }
+.fade-up:nth-child(3) { transition-delay: 0.19s; }
+.fade-up:nth-child(4) { transition-delay: 0.26s; }
+.fade-up:nth-child(5) { transition-delay: 0.33s; }
+
+/* ═══════════════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════════════ */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 2000;
+  transform: translateX(100%);
+  transition: transform 0.4s var(--ease-sharp);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-menu-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mobile-menu-links a {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s;
+}
+.mobile-menu-links a:hover { color: var(--gold); }
+.close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text);
+  transition: all 0.2s;
+}
+.close-btn:hover { background: var(--bg-4); }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media (max-width: 900px) {
+  .nav-links, .nav-search { display: none; }
+  .hamburger { display: flex; }
+  .hero-content { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { order: -1; }
+  .hero-h1 { font-size: clamp(52px, 12vw, 90px); }
+  .hero-stats { gap: 24px; }
+  .tiktok-grid { grid-template-columns: 1fr; gap: 40px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .promo-banners { grid-template-columns: 1fr; }
+  .rating-summary { flex-direction: column; gap: 30px; }
+  .countdown-banner { flex-direction: column; text-align: center; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .hero-ctas { flex-direction: column; }
+  .hero-stats { flex-wrap: wrap; gap: 20px 40px; }
+  .newsletter-form { flex-direction: column; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .hero-visual { grid-template-columns: 1fr 1fr; }
+  .countdown-timer { flex-wrap: wrap; justify-content: center; }
+  .section { padding: 64px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     ANNOUNCEMENT BAR
+══════════════════════════════════════════ -->
+<div class="announcement-bar">
+  <span>🚀 FREE SHIPPING on orders over $49</span>
+  <span>⚡ Flash Sale — Up to 60% OFF Today Only</span>
+  <span>🎁 Use code <strong>MARWAN10</strong> for extra 10% off</span>
+  <span>📦 Ships within 24 hours — USA Based</span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════ -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">MAR<span>W</span>AN</a>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#" class="hot">🔥 Trending</a></li>
+      <li><a href="#">Best Sellers</a></li>
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+
+    <div class="nav-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" placeholder="Search products...">
+    </div>
+
+    <div class="nav-actions">
+      <a href="#" class="nav-icon-btn" title="Wishlist">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span class="badge">3</span>
+      </a>
+      <a href="#" class="nav-icon-btn" title="Account">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+      <a href="#" class="btn-cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        Cart (2)
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <a href="#" class="nav-logo">MAR<span style="color:var(--gold)">W</span>AN</a>
+    <button class="close-btn" id="closeMenu">✕</button>
+  </div>
+  <ul class="mobile-menu-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">🔥 Trending Products</a></li>
+    <li><a href="#">Best Sellers</a></li>
+    <li><a href="#">New Arrivals</a></li>
+    <li><a href="#">Smart Gadgets</a></li>
+    <li><a href="#">Beauty & Skincare</a></li>
+    <li><a href="#">Pet Products</a></li>
+    <li><a href="#">About MARWAN</a></li>
+    <li><a href="#">Track Order</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Now Trending — Summer 2026
+      </div>
+      <h1 class="hero-h1">
+        TRENDING<br>
+        <span class="outline-text">PRODUCTS</span><br>
+        <span class="gold-text">EVERYONE</span><br>
+        WANTS
+      </h1>
+      <p class="hero-sub">Discover viral TikTok products, smart gadgets, and premium lifestyle accessories — before they sell out. Free shipping on every order over $49.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary">
+          <span>Shop Now</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#" class="btn-secondary">
+          🔥 View Trending
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">50<span>K+</span></div>
+          <div class="hero-stat-label">Happy Customers</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">4.<span>9</span></div>
+          <div class="hero-stat-label">Avg. Rating</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">24<span>H</span></div>
+          <div class="hero-stat-label">Fast Shipping</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Card 1: Tall -->
+      <div class="hero-card tall">
+        <div class="hero-img-placeholder tall ph-gadget" style="min-height:340px;">
+          <span style="font-size:72px;">🎧</span>
+        </div>
+        <div class="badge-viral">🔥 Viral</div>
+        <div class="hero-card-body">
+          <div class="hero-card-name">ANC Pro Headphones</div>
+          <div class="hero-card-price">$89<span class="old">$149</span></div>
+        </div>
+      </div>
+      <!-- Card 2: Normal -->
+      <div class="hero-card">
+        <div class="hero-img-placeholder ph-beauty" style="aspect-ratio:1;">
+          <span>✨</span>
+        </div>
+        <div class="badge-sale">-40%</div>
+        <div class="hero-card-body">
+          <div class="hero-card-name">Glow Skin Device</div>
+          <div class="hero-card-price">$59<span class="old">$99</span></div>
+        </div>
+      </div>
+      <!-- Card 3: Normal -->
+      <div class="hero-card">
+        <div class="hero-img-placeholder ph-home" style="aspect-ratio:1;">
+          <span>💡</span>
+        </div>
+        <div class="badge-new">NEW</div>
+        <div class="hero-card-body">
+          <div class="hero-card-name">Smart LED Strip</div>
+          <div class="hero-card-price">$34<span class="old">$55</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TRUST STRIP
+══════════════════════════════════════════ -->
+<div class="trust-strip">
+  <div class="trust-inner" id="trustInner">
+    <div class="trust-item"><div class="trust-icon">🔒</div><span class="trust-text">Secure Checkout</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">🚀</div><span class="trust-text">Fast US Shipping</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">↩️</div><span class="trust-text">30-Day Easy Returns</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">💬</div><span class="trust-text">24/7 Live Support</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">✅</div><span class="trust-text">100% Satisfaction Guarantee</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">🏆</div><span class="trust-text">50,000+ Happy Customers</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">💳</div><span class="trust-text">Apple Pay · Google Pay · Stripe</span></div>
+    <div class="trust-sep"></div>
+    <!-- Duplicate for seamless marquee -->
+    <div class="trust-item"><div class="trust-icon">🔒</div><span class="trust-text">Secure Checkout</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">🚀</div><span class="trust-text">Fast US Shipping</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">↩️</div><span class="trust-text">30-Day Easy Returns</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">💬</div><span class="trust-text">24/7 Live Support</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">✅</div><span class="trust-text">100% Satisfaction Guarantee</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">🏆</div><span class="trust-text">50,000+ Happy Customers</span></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">💳</div><span class="trust-text">Apple Pay · Google Pay · Stripe</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CATEGORIES
+══════════════════════════════════════════ -->
+<div class="categories-section">
+  <div class="container">
+    <div class="cat-scroll">
+      <a href="#" class="cat-pill active">
+        <div class="cat-pill-icon">🔥</div>
+        <span class="cat-pill-name">All Products</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">📱</div>
+        <span class="cat-pill-name">Gadgets</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">✨</div>
+        <span class="cat-pill-name">Beauty</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">🏠</div>
+        <span class="cat-pill-name">Home</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">🐾</div>
+        <span class="cat-pill-name">Pets</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">💪</div>
+        <span class="cat-pill-name">Fitness</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">🎮</div>
+        <span class="cat-pill-name">Gaming</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">🎒</div>
+        <span class="cat-pill-name">Travel</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">🌿</div>
+        <span class="cat-pill-name">Wellness</span>
+      </a>
+      <a href="#" class="cat-pill">
+        <div class="cat-pill-icon">🍳</div>
+        <span class="cat-pill-name">Kitchen</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TRENDING PRODUCTS
+══════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-group">
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">🔥 Right Now</span></div>
+        <h2 class="section-h2">TRENDING<br><span class="dim">PRODUCTS</span></h2>
+      </div>
+      <a href="#" class="view-all-btn">View All
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="product-grid" id="trendingGrid">
+
+      <!-- Product 1 -->
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-gadget" style="height:100%;font-size:64px;">🎧</div>
+          <span class="badge-viral">🔥 Viral</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn" title="Wishlist">♡</button>
+            <button class="card-action-btn" title="Quick View">👁</button>
+            <button class="card-action-btn" title="Compare">⇄</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">
+              🛒 <span>Add to Cart</span>
+            </button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Gadgets</div>
+          <div class="product-card-name">Pro ANC Wireless Headphones — 40H Battery</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(2.4k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$89</span>
+              <span class="price-old">$149</span>
+              <span class="price-save">-40%</span>
+            </div>
+          </div>
+          <div class="urgency-bar">
+            <div class="urgency-text"><span class="fire">🔥</span> 47 sold in last 24h — Only 12 left!</div>
+            <div class="urgency-progress"><div class="urgency-fill" style="--pct:82%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-beauty" style="height:100%;font-size:64px;">✨</div>
+          <span class="badge-sale">-45%</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn" title="Wishlist">♡</button>
+            <button class="card-action-btn" title="Quick View">👁</button>
+            <button class="card-action-btn" title="Compare">⇄</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Beauty</div>
+          <div class="product-card-name">LED Glow Facial Massager — 7-Color Therapy</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(1.8k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$59</span>
+              <span class="price-old">$109</span>
+              <span class="price-save">-46%</span>
+            </div>
+          </div>
+          <div class="urgency-bar">
+            <div class="urgency-text"><span class="fire">🔥</span> 89 sold today — 8 items left!</div>
+            <div class="urgency-progress"><div class="urgency-fill" style="--pct:91%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-home" style="height:100%;font-size:64px;">💡</div>
+          <span class="badge-new">NEW</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn" title="Wishlist">♡</button>
+            <button class="card-action-btn" title="Quick View">👁</button>
+            <button class="card-action-btn" title="Compare">⇄</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Home</div>
+          <div class="product-card-name">WiFi Smart LED Strip — 16M Colors Voice Control</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-count">(956)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$34</span>
+              <span class="price-old">$55</span>
+              <span class="price-save">-38%</span>
+            </div>
+          </div>
+          <div class="urgency-bar">
+            <div class="urgency-text"><span class="fire">🔥</span> 23 sold this hour</div>
+            <div class="urgency-progress"><div class="urgency-fill" style="--pct:65%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-pet" style="height:100%;font-size:64px;">🐾</div>
+          <span class="badge-viral">Viral</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn" title="Wishlist">♡</button>
+            <button class="card-action-btn" title="Quick View">👁</button>
+            <button class="card-action-btn" title="Compare">⇄</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Pets</div>
+          <div class="product-card-name">Self-Cleaning Pet Brush — No-Slip Ergonomic Handle</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(3.1k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$28</span>
+              <span class="price-old">$45</span>
+              <span class="price-save">-38%</span>
+            </div>
+          </div>
+          <div class="urgency-bar">
+            <div class="urgency-text"><span class="fire">🔥</span> #1 Best Seller in Pets!</div>
+            <div class="urgency-progress"><div class="urgency-fill" style="--pct:97%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-phone" style="height:100%;font-size:64px;">🔋</div>
+          <span class="badge-sale">-50%</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn" title="Wishlist">♡</button>
+            <button class="card-action-btn" title="Quick View">👁</button>
+            <button class="card-action-btn" title="Compare">⇄</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Tech</div>
+          <div class="product-card-name">3-in-1 MagSafe Wireless Charger — 15W Fast Charge</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(4.2k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$45</span>
+              <span class="price-old">$89</span>
+              <span class="price-save">-49%</span>
+            </div>
+          </div>
+          <div class="urgency-bar">
+            <div class="urgency-text"><span class="fire">🔥</span> 5 left — Almost gone!</div>
+            <div class="urgency-progress"><div class="urgency-fill" style="--pct:95%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-watch" style="height:100%;font-size:64px;">⌚</div>
+          <span class="badge-new">NEW</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn" title="Wishlist">♡</button>
+            <button class="card-action-btn" title="Quick View">👁</button>
+            <button class="card-action-btn" title="Compare">⇄</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Wearables</div>
+          <div class="product-card-name">Ultra Slim Smart Watch — Health Monitor GPS</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(1.3k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$129</span>
+              <span class="price-old">$219</span>
+              <span class="price-save">-41%</span>
+            </div>
+          </div>
+          <div class="urgency-bar">
+            <div class="urgency-text"><span class="fire">🔥</span> 18 sold in last 6 hours</div>
+            <div class="urgency-progress"><div class="urgency-fill" style="--pct:74%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-lamp" style="height:100%;font-size:64px;">🕯️</div>
+          <span class="badge-viral">TikTok Fave</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn" title="Wishlist">♡</button>
+            <button class="card-action-btn" title="Quick View">👁</button>
+            <button class="card-action-btn" title="Compare">⇄</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Home</div>
+          <div class="product-card-name">Galaxy Projector Lamp — Moon & Star Night Light</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(5.7k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$39</span>
+              <span class="price-old">$65</span>
+              <span class="price-save">-40%</span>
+            </div>
+          </div>
+          <div class="urgency-bar">
+            <div class="urgency-text"><span class="fire">🔥</span> 5M+ TikTok views — Selling Fast!</div>
+            <div class="urgency-progress"><div class="urgency-fill" style="--pct:88%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-skincare" style="height:100%;font-size:64px;">💆</div>
+          <span class="badge-sale">-35%</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn" title="Wishlist">♡</button>
+            <button class="card-action-btn" title="Quick View">👁</button>
+            <button class="card-action-btn" title="Compare">⇄</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Wellness</div>
+          <div class="product-card-name">Neck Massager Pulse — Heat Therapy Cervical Relief</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(2.9k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$49</span>
+              <span class="price-old">$75</span>
+              <span class="price-save">-35%</span>
+            </div>
+          </div>
+          <div class="urgency-bar">
+            <div class="urgency-text"><span class="fire">🔥</span> Doctor Recommended — Top Seller</div>
+            <div class="urgency-progress"><div class="urgency-fill" style="--pct:79%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROMO BANNERS
+══════════════════════════════════════════ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="promo-banners">
+      <div class="promo-banner dark-blue">
+        <div class="promo-banner-emoji">📱</div>
+        <div class="promo-banner-tag">Limited Time</div>
+        <div class="promo-banner-title">SMART<br>GADGETS<br>UNDER $50</div>
+        <a href="#" class="promo-banner-link">Shop Now →</a>
+      </div>
+      <div class="promo-banner dark-gold">
+        <div class="promo-banner-emoji">✨</div>
+        <div class="promo-banner-tag">TikTok Viral</div>
+        <div class="promo-banner-title">BEAUTY<br>THAT GOES<br>VIRAL</div>
+        <a href="#" class="promo-banner-link">Explore Beauty →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TIKTOK VIRAL SECTION
+══════════════════════════════════════════ -->
+<section class="tiktok-section">
+  <div class="container">
+    <div class="tiktok-grid">
+      <div class="tiktok-text">
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">TikTok Viral</span></div>
+        <h2 class="section-h2" style="margin-bottom:20px;">AS SEEN<br>ON <span class="accent">TIKTOK</span></h2>
+        <p style="font-size:16px;color:var(--text-2);line-height:1.7;margin-bottom:32px;">Products so viral, they're breaking the internet. Millions of views. Hundreds of thousands of orders. Shop the products your FYP can't stop showing you.</p>
+
+        <div class="tiktok-features">
+          <div class="tiktok-feature">
+            <div class="tiktok-feature-icon">🎬</div>
+            <div>
+              <div class="tiktok-feature-title">Video-Verified Products</div>
+              <div class="tiktok-feature-desc">Every product backed by real creator reviews and millions of TikTok views.</div>
+            </div>
+          </div>
+          <div class="tiktok-feature">
+            <div class="tiktok-feature-icon">⚡</div>
+            <div>
+              <div class="tiktok-feature-title">Ships Before It Sells Out</div>
+              <div class="tiktok-feature-desc">We stock trending products before they blow up. Order now before prices rise.</div>
+            </div>
+          </div>
+          <div class="tiktok-feature">
+            <div class="tiktok-feature-icon">🛡️</div>
+            <div>
+              <div class="tiktok-feature-title">Satisfaction Guaranteed</div>
+              <div class="tiktok-feature-desc">Love it or we'll make it right. No questions asked 30-day returns.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:36px;">
+          <a href="#" class="btn-primary"><span>Shop TikTok Viral Products</span> →</a>
+        </div>
+      </div>
+
+      <div class="tiktok-videos">
+        <div class="tiktok-video-card">
+          <div class="tiktok-video-thumb ph-gadget" style="min-height:280px;">
+            <span>🎧</span>
+            <div class="tiktok-play">▶</div>
+            <div class="tiktok-tag">📱 2.4M views</div>
+          </div>
+          <div class="tiktok-video-info">
+            <div class="tiktok-views">🔥 2.4M views</div>
+            <div class="tiktok-product-name">Pro ANC Headphones</div>
+          </div>
+        </div>
+        <div class="tiktok-video-card">
+          <div class="tiktok-video-thumb ph-lamp" style="min-height:280px;">
+            <span>🌟</span>
+            <div class="tiktok-play">▶</div>
+            <div class="tiktok-tag">📱 5.7M views</div>
+          </div>
+          <div class="tiktok-video-info">
+            <div class="tiktok-views">🔥 5.7M views</div>
+            <div class="tiktok-product-name">Galaxy Night Projector</div>
+          </div>
+        </div>
+        <div class="tiktok-video-card">
+          <div class="tiktok-video-thumb ph-beauty" style="min-height:280px;">
+            <span>✨</span>
+            <div class="tiktok-play">▶</div>
+            <div class="tiktok-tag">📱 8.1M views</div>
+          </div>
+          <div class="tiktok-video-info">
+            <div class="tiktok-views">🔥 8.1M views</div>
+            <div class="tiktok-product-name">LED Glow Massager</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FLASH SALE COUNTDOWN
+══════════════════════════════════════════ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="countdown-banner">
+      <div class="countdown-text">
+        <div class="countdown-eyebrow">⚡ Flash Sale — Today Only</div>
+        <div class="countdown-title">UP TO 60% OFF<br>BEST SELLERS</div>
+        <div class="countdown-sub">Don't miss out — these prices expire soon</div>
+        <div style="margin-top:24px;">
+          <a href="#" class="btn-primary"><span>Claim My Discount</span></a>
+        </div>
+      </div>
+      <div class="countdown-timer">
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdHours">08</span>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdMins">34</span>
+          <div class="countdown-label">Minutes</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cdSecs">17</span>
+          <div class="countdown-label">Seconds</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BEST SELLERS
+══════════════════════════════════════════ -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-group">
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Customer Favorites</span></div>
+        <h2 class="section-h2">BEST<br><span class="accent">SELLERS</span></h2>
+      </div>
+      <a href="#" class="view-all-btn">View All
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="product-grid cols-3">
+
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-life" style="height:100%;font-size:64px;">🎒</div>
+          <span class="badge-sale">#1 SELLER</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn">♡</button>
+            <button class="card-action-btn">👁</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Lifestyle</div>
+          <div class="product-card-name">Anti-Theft Smart Backpack — USB Charging + Lock</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(6.2k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$79</span>
+              <span class="price-old">$129</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-home" style="height:100%;font-size:64px;">🤖</div>
+          <span class="badge-viral">Viral</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn">♡</button>
+            <button class="card-action-btn">👁</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Home</div>
+          <div class="product-card-name">AI Robot Vacuum — LiDAR Mapping Auto-Empty Base</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(3.8k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$249</span>
+              <span class="price-old">$399</span>
+              <span class="price-save">-38%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up">
+        <div class="product-card-media">
+          <div class="hero-img-placeholder ph-skincare" style="height:100%;font-size:64px;">🧴</div>
+          <span class="badge-new">TRENDING</span>
+          <div class="product-card-actions">
+            <button class="card-action-btn">♡</button>
+            <button class="card-action-btn">👁</button>
+          </div>
+          <div class="product-card-overlay">
+            <button class="add-to-cart-btn" onclick="addToCart(this)">🛒 <span>Add to Cart</span></button>
+          </div>
+        </div>
+        <div class="product-card-info">
+          <div class="product-card-brand">MARWAN Beauty</div>
+          <div class="product-card-name">Vitamin C Serum Set — Brightening + Anti-Aging Kit</div>
+          <div class="product-card-bottom">
+            <div class="product-card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-count">(4.5k)</span>
+            </div>
+            <div class="product-card-pricing">
+              <span class="price-current">$44</span>
+              <span class="price-old">$68</span>
+              <span class="price-save">-35%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     REVIEWS
+══════════════════════════════════════════ -->
+<section class="reviews-section" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-title-group">
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Verified Reviews</span></div>
+        <h2 class="section-h2">WHAT CUSTOMERS<br><span class="dim">ARE SAYING</span></h2>
+      </div>
+    </div>
+
+    <div class="rating-summary">
+      <div class="rating-big">
+        <div class="rating-number">4.9</div>
+        <div class="rating-stars-big">★★★★★</div>
+        <div class="rating-total">Based on 12,847 reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">5 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:88%"></div></div>
+          <span class="rating-bar-pct">88%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">4 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:8%"></div></div>
+          <span class="rating-bar-pct">8%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">3 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%"></div></div>
+          <span class="rating-bar-pct">2%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">2 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%"></div></div>
+          <span class="rating-bar-pct">1%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span class="rating-bar-label">1 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%"></div></div>
+          <span class="rating-bar-pct">1%</span>
+        </div>
+      </div>
+      <div style="flex-shrink:0;">
+        <div style="font-family:var(--font-ui);font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--text-3);text-transform:uppercase;margin-bottom:12px;">Verified By</div>
+        <div style="display:flex;gap:8px;flex-direction:column;">
+          <div style="background:var(--bg-4);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--text-2);">✅ Judge.me</div>
+          <div style="background:var(--bg-4);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-family:var(--font-ui);font-size:12px;font-weight:700;color:var(--text-2);">🛡️ Verified Buyers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars"><span class="stars">★★★★★</span></div>
+        <p class="review-text">"I've ordered from MARWAN three times now and every single time the products have exceeded my expectations. The LED headphones arrived in two days and the sound quality is insane for the price. I've already recommended them to all my friends."</p>
+        <div class="review-author">
+          <div class="review-avatar">👦</div>
+          <div>
+            <div class="review-name">Jake M.</div>
+            <div class="review-badge">✅ Verified Buyer · Dallas, TX</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars"><span class="stars">★★★★★</span></div>
+        <p class="review-text">"The LED glow massager is EVERYTHING. I saw it on TikTok and was skeptical but omg it actually works? My skin has never looked better and it arrived so fast. Literally telling everyone I know about MARWAN."</p>
+        <div class="review-author">
+          <div class="review-avatar">👩</div>
+          <div>
+            <div class="review-name">Sophia R.</div>
+            <div class="review-badge">✅ Verified Buyer · Miami, FL</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars"><span class="stars">★★★★★</span></div>
+        <p class="review-text">"Ordered the robot vacuum on a whim and it's changed my life. My apartment is clean without me doing anything. Fast shipping, great packaging, and customer support was super helpful when I had a setup question. 10/10."</p>
+        <div class="review-author">
+          <div class="review-avatar">🧑</div>
+          <div>
+            <div class="review-name">Marcus T.</div>
+            <div class="review-badge">✅ Verified Buyer · NYC, NY</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     NEWSLETTER
+══════════════════════════════════════════ -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="section-eyebrow" style="justify-content:center;margin-bottom:20px;">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Join the Tribe</span>
+        <div class="eyebrow-line"></div>
+      </div>
+      <h2 class="newsletter-h2">GET <span style="color:var(--gold)">EARLY</span><br>ACCESS + 15% OFF</h2>
+      <p class="newsletter-sub">Join 50,000+ smart shoppers who get viral products first, exclusive discounts, and flash sale alerts straight to their inbox.</p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address">
+        <button class="btn-primary" style="flex-shrink:0;"><span>Join Now</span></button>
+      </div>
+      <div class="newsletter-perks">
+        <span class="newsletter-perk">✓ Instant 15% off code</span>
+        <span class="newsletter-perk">✓ Early sale access</span>
+        <span class="newsletter-perk">✓ No spam, ever</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">MAR<span>W</span>AN</a>
+        <p class="footer-tagline">Trending products, premium quality, delivered fast. Your favorite TikTok products — all in one place.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="TikTok">🎵</a>
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+          <a href="#" class="social-btn" title="Facebook">📘</a>
+          <a href="#" class="social-btn" title="Pinterest">📌</a>
+          <a href="#" class="social-btn" title="YouTube">▶️</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#">🔥 Trending Products</a></li>
+          <li><a href="#">Best Sellers</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">TikTok Viral</a></li>
+          <li><a href="#">Smart Gadgets</a></li>
+          <li><a href="#">Beauty & Skincare</a></li>
+          <li><a href="#">Home & Living</a></li>
+          <li><a href="#">Pet Products</a></li>
+          <li><a href="#">Flash Sales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">📦 Track My Order</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Live Chat</a></li>
+          <li><a href="#">WhatsApp Support</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About MARWAN</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Affiliate Program</a></li>
+          <li><a href="#">Loyalty Rewards</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+        <div style="margin-top:28px;">
+          <div class="footer-col-title">We Accept</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            <span class="payment-badge">VISA</span>
+            <span class="payment-badge">MC</span>
+            <span class="payment-badge">AMEX</span>
+            <span class="payment-badge">PayPal</span>
+            <span class="payment-badge">🍎 Pay</span>
+            <span class="payment-badge">G Pay</span>
+            <span class="payment-badge">Stripe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Marwan LLC. All rights reserved. Designed for high-converting DTC commerce.</div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span style="font-size:13px;color:var(--text-3);">🔒 SSL Secured</span>
+        <span style="font-size:13px;color:var(--text-3);">🛡️ Fraud Protected</span>
+        <span style="font-size:13px;color:var(--text-3);">✅ McAfee Safe</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Cart Bar (Appears on scroll) -->
+<div class="sticky-cart-bar" id="stickyCart">
+  <div class="sticky-cart-left">
+    <div style="font-size:28px;">🎧</div>
+    <div>
+      <div class="sticky-cart-name">Pro ANC Wireless Headphones</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="sticky-cart-price">$89</span>
+        <span style="font-size:13px;color:var(--text-3);text-decoration:line-through;">$149</span>
+        <span class="price-save">-40%</span>
+      </div>
+    </div>
+  </div>
+  <div class="sticky-cart-right">
+    <div class="qty-control">
+      <button class="qty-btn" onclick="changeQty(-1)">−</button>
+      <input class="qty-val" id="qtyVal" value="1" readonly>
+      <button class="qty-btn" onclick="changeQty(1)">+</button>
+    </div>
+    <button class="btn-primary" style="padding:10px 24px;" onclick="showCartToast()">
+      <span>Buy Now</span>
+    </button>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" style="
+  position:fixed;bottom:80px;right:24px;
+  background:var(--bg-3);border:1px solid var(--gold);
+  border-radius:var(--r-md);padding:14px 20px;
+  font-family:var(--font-ui);font-size:14px;font-weight:600;
+  color:var(--white);z-index:9999;
+  transform:translateX(120%);transition:transform .4s var(--ease-sharp);
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+  max-width:300px;
+">
+  <span style="font-size:20px;">✅</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// MARWAN — JS Interactions
+// ═══════════════════════════════════════════════
+
+// NAV SCROLL
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+  // Sticky cart after hero
+  document.getElementById('stickyCart').classList.toggle('visible', window.scrollY > 700);
+});
+
+// HAMBURGER MENU
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const closeMenu  = document.getElementById('closeMenu');
+hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+// CATEGORY PILLS
+document.querySelectorAll('.cat-pill').forEach(pill => {
+  pill.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+  });
+});
+
+// SCROLL ANIMATIONS (Intersection Observer)
+const fadeEls = document.querySelectorAll('.fade-up');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+    }
+  });
+}, { threshold: 0.1 });
+fadeEls.forEach(el => observer.observe(el));
+
+// COUNTDOWN TIMER
+function startCountdown() {
+  let totalSecs = (8 * 3600) + (34 * 60) + 17;
+  const hEl = document.getElementById('cdHours');
+  const mEl = document.getElementById('cdMins');
+  const sEl = document.getElementById('cdSecs');
+  
+  setInterval(() => {
+    if (totalSecs <= 0) return;
+    totalSecs--;
+    const h = Math.floor(totalSecs / 3600);
+    const m = Math.floor((totalSecs % 3600) / 60);
+    const s = totalSecs % 60;
+    hEl.textContent = String(h).padStart(2,'0');
+    mEl.textContent = String(m).padStart(2,'0');
+    sEl.textContent = String(s).padStart(2,'0');
+  }, 1000);
+}
+startCountdown();
+
+// ADD TO CART
+function addToCart(btn) {
+  const originalHTML = btn.innerHTML;
+  btn.innerHTML = '✅ <span>Added!</span>';
+  btn.style.background = '#2d6a3f';
+  showToast('Item added to cart!');
+  setTimeout(() => {
+    btn.innerHTML = originalHTML;
+    btn.style.background = '';
+  }, 1800);
+}
+
+// QUANTITY CONTROL
+function changeQty(dir) {
+  const el = document.getElementById('qtyVal');
+  let val = parseInt(el.value) + dir;
+  if (val < 1) val = 1;
+  if (val > 10) val = 10;
+  el.value = val;
+}
+
+// TOAST
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg || 'Added to cart!';
+  toast.style.transform = 'translateX(0)';
+  setTimeout(() => { toast.style.transform = 'translateX(120%)'; }, 3000);
+}
+function showCartToast() { showToast('Redirecting to checkout...'); }
+
+// WISHLIST BUTTONS
+document.querySelectorAll('.card-action-btn').forEach(btn => {
+  if (btn.title === 'Wishlist') {
+    btn.addEventListener('click', () => {
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.color = btn.textContent === '♥' ? '#ff4757' : '';
+      if (btn.textContent === '♥') showToast('Saved to Wishlist!');
+    });
+  }
+});
+
+// PARALLAX HERO
+window.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 12;
+  const y = (e.clientY / window.innerHeight - 0.5) * 8;
+  document.querySelector('.hero-visual').style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+});
+
+// TRUST STRIP duplicate for seamless loop
+const ti = document.getElementById('trustInner');
+// already duplicated in HTML
+
+// Urgency bars animation on scroll
+const urgencyFills = document.querySelectorAll('.urgency-fill');
+const urgencyObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.3 });
+urgencyFills.forEach(el => {
+  el.style.animationPlayState = 'paused';
+  urgencyObserver.observe(el);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href="#"]').forEach(a => {
+  a.addEventListener('click', e => e.preventDefault());
+});
+
+console.log('%c🔥 MARWAN Store — Premium DTC eCommerce', 'color:#c9a96e;font-size:16px;font-weight:bold;');
+console.log('%cBuilt for TikTok, Instagram, and Facebook traffic. High-converting WooCommerce UI.', 'color:#aaa;');
+</script>
+</body>
+</html>
